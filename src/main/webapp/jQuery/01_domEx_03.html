@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>직접 선택자 - 클래스 선택자</title>
+<!-- 네트워크 전송방식(CDN : Content Delivery Network 방식)으로 연동하기 => 문제점 : 인터넷이 안되면 작동안됨 -->
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script type="text/javascript">
+	//직접선택자 - 아이디 선택자 => 아이디와 일치한 곳에 속성을 지정한다
+	//체이닝 기법 - 선택한 요소에 메서드를 연속해서 사용, 마치 체인이 엮인것과 같다.
+	//$("css 선택자").css("스타일 속성명1", "값1").css("스타일 속성명2", "값2").css("스타일 속성명3", "값3");
+	$(function(){
+		$(".title1").css("border", "3px solid brown")
+					.css("background", "linen")
+					.css("color", "pink");
+		
+		$(".title2").css("border", "3px solid black")
+					.css("background", "#F4EEDD")
+					.css("color", "white");
+	})
+</script>
+</head>
+<body>
+	<h2 class="title1">제이쿼리</h2>
+	<h2 class="title2">선택자</h2>
+	<h2 class="title3">직접선택자</h2>
+</body>
+</html>

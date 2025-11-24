@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>event - focus() / blur()</title>
+<script type="text/javascript" src="./js/jquery-3.7.1.min.js"></script>
+<script type="text/javascript">
+	$(function(){
+		//focus() : 포커스 생성
+		//blur() : 포커스 사라짐
+		
+		//커서가 id를 선택 했을때
+		$("#divInput > input[type = 'text']").focus(function(){
+			$("#result").html("아이디 포커스 생성!!");
+		});
+		
+		//id의 커서가 사라졌을때
+		$("#divInput > input[type = 'text']").blur(function(){
+			$("#result").reset;
+		});
+		
+		//커서가 password를 선택했을때
+		$("#divInput > input[type = 'password']").focus(function(){
+			$("#result").html("password 포커스 생성!!");
+		});
+		
+		//passworddml 커서가 사라지면
+		$("#divInput > input[type = 'password']").blur(function(){
+			$("#result").reset;
+		});
+	});
+</script>
+</head>
+<body>
+	<h3>event - focus() / blur()</h3>
+	<div id="divInput">
+		아이디 : <input type="text" size="20" placeholder="아이디 입력"><br>
+		패스워드 : <input type="password" size="20" placeholder="패스워드 입력"><br>
+	</div>
+	
+	<h3> 결과 </h3>
+	
+	<div id="result"> 결과 출력위치</div>
+</body>
+</html>

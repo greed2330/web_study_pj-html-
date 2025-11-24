@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>jQuery 배열 관련 메서드 - $.map() / $.grep() 메서드 => 매우중요</title>
+<script type="text/javascript" src="./js/jquery-3.7.1.min.js"></script>
+<script type="text/javascript">
+	
+	$(function(){	//이벤트 핸들러 생성
+		//JSON 기본형 : [{"속성1":값1, "속성2":값2,  "속성3":값3, ..}];
+		let sampleData = [  
+					  {id : 1, name : "김태희", salary : 1000}
+					, {id : 2, name : "장나라", salary : 2000}
+					, {id : 3, name : "소지섭", salary : 3000}
+					, {id : 4, name : "유느님", salary : 4000}
+					];
+		
+		//$.map(Array, function(매개변수1, 매개변수2) {return 데이터;});
+		//1) id가 1번인 정보 출력
+		let result1 = $.map(sampleData, function(item){
+			if(item.id == 1){
+				return item;
+			}
+		});
+		
+		console.log("1번 => ", result1);
+		console.log("=========================");
+		
+		//2) 전체 정보 출력
+		let result2 = $.map(sampleData, function(item){
+			return item;
+		});
+		
+		console.log("2번 => ", result2);
+		console.log("=========================");
+		
+		//3) 각 항목의 id, 이름만 출력
+		let result3 = $.map(sampleData, function(item){
+			return {id : item.id, name : item.name};
+		});
+		
+		console.log("3번 => ", result3);		
+		console.log("=========================");
+		
+		//4) salary가 2000이상인 항복의 id, name, salary 출력
+		let result4 = $.map(sampleData, function(item){
+			if(item.salary > 2000){
+				return {id : item.id, name : item.name, salary : item.salary};	//{id : item.id, name: item.name, salary: item.salary};
+			}
+		});
+		
+		console.log("4번 => ", result4);
+		console.log("=========================");
+		
+		//5) salary에서 100원을 공제한 후 항목의 id, name, salary 출력
+		let result5 = $.map(sampleData, function(item){
+			item.salary -= 100;
+			return item;
+		});
+		
+		console.log("5번 => ", result5);
+	});
+</script>
+</head>
+<body>
+	
+</body>
+</html>

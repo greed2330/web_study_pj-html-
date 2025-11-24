@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D 카드 호버 효과</title>
+<style>
+	.container{
+		width:220px;
+		height: 310px; /* 카드 높이와 일치하도록 높이 조정 */
+		transition : all 0.3s ease; /* 전환 속도 및 이징 함수 */
+		margin-bottom: 20px; /* 테이블에서 카드 간의 간격 추가 */
+	}
+
+	.container.reset { /* 카드 위치를 초기화하는 클래스 */
+		transform: !important; /* transition이 부드러운 초기화를 처리하므로 !important 제거 */
+	}
+
+	.card { /* 카드에 대한 공통 스타일 */
+		width: 220px;
+		height: 310px;
+		background-size: cover;
+		background-position: center; /* 배경 이미지 중앙 정렬 */
+	}
+
+	#card1{	/* 첫 번째 카드 배경 이미지 */
+		background-image: url(https://chitoroshop.com/cdn/shop/files/Articuno-ex-010-PLAY-ADV-ChitoroShop-1960.png?v=1708535620&width=533);
+	}
+	#card2{	/* 두 번째 카드 배경 이미지 */
+		background-image: url(https://chitoroshop.com/cdn/shop/products/P981_37_9689ed41-9624-4dfa-8f04-ca1512ca4081.png?v=1679719594&width=533);
+	}
+</style>
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		// 모든 .container 요소를 가져옵니다.
+		var containers = document.querySelectorAll('.container');
+		
+		// 각각의 .container 요소에 대해 이벤트 리스너를 추가합니다.
+		containers.forEach(function(container) {
+			container.addEventListener('mousemove', function(e){
+				var x = e.offsetX;
+				var y = e.offsetY;
+				// 마우스가 움직이면 transform을 적용하기 위해 reset 클래스를 제거합니다.
+				container.classList.remove('reset');
+				// 회전 강도를 제어하는 공식
+				var rotateX = 6/-60 * y + 20;
+				var rotateY = 3/-10 * x + 20;
+				container.style.transform = `perspective(400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+			});
+
+			// 마우스가 영역 밖으로 나갈 때 이벤트를 추가합니다.
+			container.addEventListener('mouseleave', function() {
+				// reset 클래스를 추가하여 transform을 초기화합니다.
+			    // container.classList.add('reset'); // 이 줄 대신 아래 줄을 사용
+			    container.style.transform = 'none'; // transform 속성을 직접 초기화
+			});
+		});
+	});
+</script>
+</head>
+<body>
+	<table>
+		<tr>
+			<td>
+				<div class="container">
+					<div class="card" id="card1"></div>
+				</div>
+			</td></tr>
+		<tr>
+			<td>
+				<div class="container">
+					<div class="card" id="card2"></div>
+				</div>
+			</td></tr>
+	</table>
+</body>
+</html>

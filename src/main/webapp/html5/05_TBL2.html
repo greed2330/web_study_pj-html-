@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+	/* google color : https://hexa-coding.tistory.com/34 */
+	th, td{	/*CSS*/
+		padding : 10px;	/*안쪽여백 : 10px*/
+		color : #000080; /*색상*/
+	}
+	thead{
+		background-color: linen;
+	}
+</style>
+</head>
+<body>
+	<!-- 
+	colspan : 열 합치기
+	rowspan : 행 합치기
+	
+	  <thead> ~ </thead> : 제목 셀 그룹
+      <tbody> ~ </tbody> : 본문 셀그룹
+      <tfoot> ~ </tfoot> : 요약 셀 그룹
+      <col>, <colgroup> : 열끼리 묶어 스타일 지정
+      
+      정렬 - 가로
+         <td align="left" | "right" | "center">
+      정렬 - 세로
+         <td valign="top" | "middle" | "bottom">
+    -->
+	<table border="2" width="600px">
+		<colgroup> <!-- col 갯수대로 지정 -->
+			<col style="background-color: lightgray">
+			<col span="2" style="background-color: lightcyan">
+			<col style="background-color: #fffff0;">
+		</colgroup>
+		<thead>
+			<tr>
+				<th>방 이름</th>
+				<th>대상</th>
+				<th>크기</th>
+				<th>가격</th>
+			</tr>
+		</thead>
+		
+		<tbody>
+			<tr >
+				<td align="center" valign="middle" rowspan="2">1</td>
+				<td align="center">2</td>
+				<td align="center">3</td>
+				<td align="center">4</td>
+			</tr>
+			
+			<tr>
+				<td align="center">6</td>
+				<td align="center">7</td>
+				<td align="center">8</td>
+			</tr>
+		</tbody>
+		
+		<tfoot>
+			<tr>
+				<td align="center">9</td>
+				<td align="center" colspan="2">10</td>
+				<td align="center">11</td>
+			</tr>
+		</tfoot>
+	</table>
+</body>
+</html>

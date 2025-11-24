@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>로그인 정보</title>
+<style type="text/css">
+	fieldset {
+		/* {속성명 : 속성값} */
+		max-width:400px;
+		/* margin - 바깥여백 pading - 안쪽여백*/
+		margin: 15px 10px;	/* 바깥여백 => 상하여백 */
+	}
+	legend{
+		/* 글자크기 */
+		font-size: 18px;
+		/* 글자굵기 */
+		font-weight: bold;
+		/* 글자색 */
+		color: blue;
+	}
+	label{
+		font-size: 14px;	/* 글자크기 */
+		font-weight: bold;	/* 글자굵기 */
+		width: 120px;	/* 너비 */
+	}
+	th, td{
+		/* 셀 테두리와 내용사이의 여백 */
+		padding: 5px
+	}
+</style>
+</head>
+<!-- 
+	<fieldset> : 폼요소들을 그룹으로 묶음
+	<legend> : 그룹의 제목
+	placeholder : input에 힌트 표시
+	autofocus : 폼이 실행하자마자 원하는 항목의 입력박스에 커서 표시하기
+	required : 필수항목 지정하기 
+ -->
+<body>
+	<h3>로그인 정보</h3>
+	
+	<form action="08_next.html" method="post">
+		<fieldset style="background-color: #ffffff">
+			<legend>로그인 정보</legend>
+			
+			<table>
+				<tr>
+					<th align="right"><label for="la_id">아이디</label></th>
+					<td><input type="text" id="la_id" name="userID" placeholder="공백없이 아이디 입력" autofocus required></td>	<!-- name은 멤버변수와 일치하게  -->
+				</tr>
+				<tr>
+					<th align="right"><label for="la_password">패스워드</label></th>
+					<td><input type="password" id="la_password" name="userPassword" size="30" placeholder="영문자 숫자 10자 이상" required></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="la_repassword">패스워드 확인</label></th>
+					<td><input type="password" id="la_repassword" name="re_userPassword" size="30" placeholder="비밀번호 확인" required></td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<br>
+						<div align="center">
+							<input type="submit" value="전송">
+							<input type="reset" value="취소">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</fieldset>
+	</form>
+</body>
+</html>

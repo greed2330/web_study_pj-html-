@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>항목 옮기기</title>
+<style>
+	fieldset{
+		max-width: 300px;
+	}
+</style>
+<script type="text/javascript">
+	function moveR(frm) {
+		// gus.options[gus.length] = new Option("text", value);
+		frm.myMenu.options[frm.myMenu.length]
+			= new Option(frm.menu[frm.menu.selectedIndex].text,
+			frm.menu[frm.menu.selectedIndex].value);
+		//이동후에 기존 선택된 값을 초기화
+		frm.menu.options[frm.menu.selectedIndex] = null;
+	}
+	
+	function moveL(frm) {
+		frm.menu.options[frm.menu.length]	/*  */
+		= new Option(frm.myMenu[frm.myMenu.selectedIndex].text,
+		frm.myMenu[frm.myMenu.selectedIndex].value);
+		//이동후에 기존 선택된 값을 초기화
+		frm.myMenu.options[frm.myMenu.selectedIndex] = null;
+	}
+</script>
+</head>
+<body>
+	<form name="myForm" action="#">
+		<fieldset>
+			<legend>List 박스에서 항목 이동 예제</legend>
+				<table>
+					<tr>
+						<td>메뉴</td>
+						<td></td>
+						<td>나만의 메뉴</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<select name="menu" size="15">
+								<option value="파일">파일</option>
+								<option value="편집">편집</option>
+								<option value="저장">저장</option>
+								<option value="복사">복사</option>
+								<option value="붙여넣기">붙여넣기</option>
+								<option value="선택">선택</option>
+								<option value="찾기">찾기</option>
+								<option value="옵션">옵션</option>
+								<option value="도움말">도움말</option>
+								<option value="삭제">삭제</option>
+								<option value="수정">수정</option>
+								<option value="새로고침">새로고침</option>
+								<option value="출력">출력</option>
+							</select>
+						</td>
+						<td align="center" valign="middle">
+							<!-- this.form : myForm -->
+							<input type="button" value="Add >> " onclick="moveR(this.form)"><br>
+							<input type="button" value=" << Remove" onclick="moveL(this.form)"><br>
+						</td>
+						<td>
+							<select name="myMenu" size="15">
+									
+							</select>
+						</td>
+					</tr>
+				</table>
+		</fieldset>
+	</form>
+</body>
+</html>

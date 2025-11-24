@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>회원가입</title>
+<style type="text/css">
+	fieldset {
+		/* {속성명 : 속성값} */
+		max-width:1000px;
+		/* margin - 바깥여백 pading - 안쪽여백*/
+		margin: 15px 10px;	/* 바깥여백 => 상하여백 */
+	}
+	legend{
+		/* 글자크기 */
+		font-size: 18px;
+		/* 글자굵기 */
+		font-weight: bold;
+		/* 글자색 */
+		color: blue;
+	}
+	label{
+		font-size: 14px;	/* 글자크기 */
+		font-weight: bold;	/* 글자굵기 */
+		width: 200px;	/* 너비 */
+	}
+	table, th, td{
+		border: 1px solid black;
+		border-collapse: collapse; /* 테두리 이중선 제거 */
+		border-color: lightgray;
+	}
+	th, td{
+		/* 셀 테두리와 내용사이의 여백 */
+		padding: 5px
+	}
+</style>
+</head>
+<!-- 
+	<fieldset> : 폼요소들을 그룹으로 묶음
+	<legend> : 그룹의 제목
+	placeholder : input에 힌트 표시
+	autofocus : 폼이 실행하자마자 원하는 항목의 입력박스에 커서 표시하기
+	required : 필수항목 지정하기 
+ -->
+<body>
+	<h3>회원가입</h3>
+	
+	<form action="09_next.html" method="post">
+		<fieldset>
+			<legend>회원가입하기</legend>
+			<table border="1">
+				<!-- <input type="hidden"> 유저에게 보이지 않지만 서버로 넘겨지는 값을 가진다-->
+				<input type="hidden" name="pageNum" value="100" size="30">
+				
+				<tr>
+					<th align="right"><label for="user_id">* 아이디</label></th>
+					<td><input type="text" name="userID" id="user_id" size="30" placeholder="공백없이 입력" autofocus required></td>
+				</tr>
+							
+				<tr><!-- 아이디 입력불가 => 회원수정인 경우 : ID는 변경되면 안되므로 disabled(비활성화) 속성을 주고, id는 뿌려준다-->
+					<th align="right"><label for="user_id">* 아이디(회원수정시)</label></th>
+					<td><input type="text" name="userID" id="user_id" size="30" placeholder="공백없이 입력" value="hong" disabled></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="user_password">* 비밀번호</label></th>
+					<td><input type="password" name="userPassword" id="user_password" size="30" placeholder="영문숫자 10자 이상" required></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="re_user_password">* 비밀번호 확인</label></th>
+					<td><input type="password" name="re_userPassword" id="re_user_password" size="30" placeholder="영문숫자 10자 이상" required></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="user_name">* 이름</label></th>
+					<td><input type="text" name="userName" id="user_name" size="30" placeholder="이름 입력" required></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="user_email">* 이메일</label></th>
+					<td><input type="email" name="userEmail" id="user_email" size="30" placeholder="이메일 입력 email@email.com" required></td>
+				</tr>
+				<tr>
+					<th align="right"><label for="user_blog">블로그</label></th>
+					<td><input type="url" name="userBlog" id="user_blog" size="60%" placeholder="블로그 주소" ></td>
+					<!-- type이 "url"일 경우 url주소 형식(https://~)에 알맞는지 체크 --><!-- 전송시점에 체크 -->
+				</tr>
+				<tr>
+					<th align="right"><label for="user_message">남기고 싶은 말</label></th>
+					<td><textarea name="userMessage" id="user_message" cols="40" rows="5"></textarea></td>
+				</tr>
+				<tr>
+					<th align="right"></th>
+					<td></td>
+				</tr>
+				<tr>
+					<th colspan="2">
+						<div align="center">
+							<input type="submit" value="전송">
+							<input type="reset" value="취소">
+						</div>
+					</th>
+				</tr>
+			</table>
+		</fieldset>
+	</form>
+</body>
+</html>

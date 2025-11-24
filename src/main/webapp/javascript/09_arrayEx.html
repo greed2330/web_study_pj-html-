@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>배열 객체의 메서드 및 속성</title>
+<script type="text/javascript">
+	let subway = ["사당", "방배", "서초", "교대", "강남"];
+	document.write(subway + "<br>");
+	
+	//typeof 객체명 : 배열 객체명(타입) 출력
+	document.write("타입 : "+typeof subway + "<br>");
+	
+	// 개발자도구(f12)의 console 탭에서 확인
+	//0:"사당" 1:"방배" 2:"서초" 3:"교대" 4:"강남"
+	console.log(subway);
+	
+	document.write("<br>");
+	//배열명.join(연결문자) : 연결문자("-")를 기준으로 배열값들이 하나의 문자령 데이터로 결합된다.
+	document.write("=== join(연결문자) ==="+"<br>");
+	document.write(subway.join("-"));
+	
+	
+	//배열명.reverse() : 배열 객체값 순서가 뒤바뀌어 출력된다.(마지막 인덱스부터 처음 인덱스 순서로 출력된다)
+	document.write("<br><br>");
+	document.write(subway.reverse());
+	
+	//배열명.sort() : 배열객체값을 오름차순(가~하)로 정렬 후 출력된다.
+	document.write("<br><br>");
+	document.write(subway.sort());
+</script>
+</head>
+<body>
+
+</body>
+</html>
